@@ -23,22 +23,6 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
       
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      
-      - name: Install dependencies
-        run: npm ci
-      
-      - name: Build
-        run: echo "Static site ready"
-      
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-      
-      - name: Update sitemap
-        run: |
-          echo "Sitemap updated"
-        if: always()
