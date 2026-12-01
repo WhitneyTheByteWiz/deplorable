@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deplorable - Build AI agents that think, act, and verify. Craft autonomous systems for complex workflows.">
+  <title>Deplorable — AI Agents</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="#/" class="logo">DEPLORABLE</a>
+      <div class="nav-links">
+        <a href="#what">What</a>
+        <a href="#stack">Stack</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="cta">Book a Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1 class="h1">Agents that act, not just respond</h1>
+          <p class="lead">We build autonomous AI agents for complex workflows. From planning to verification, they work with precision in your systems.</p>
+          <a href="#contact" class="btn btn-primary">Start Building</a>
+        </div>
+        <div class="hero-frame">
+          <div class="agent-console">
+            <div class="console-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="console-title">agent-trace</span>
+            </div>
+            <div class="console-body">
+              <div class="trace" id="trace"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we build -->
+    <section id="what" class="section">
+      <h2 class="h2">What we build</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Goal-oriented agents</h3>
+          <p>An autonomous agent that receives a goal, plans a path, and executes steps using tools until completion.</p>
+        </div>
+        <div class="card">
+          <h3>Tool integration</h3>
+          <p>Ahrefs, APIs, databases, browser automation — whatever tools your systems use, we integrate them.</p>
+        </div>
+        <div class="card">
+          <h3>Verification loops</h3>
+          <p>Every action has a verification step. What did we accomplish? Adjust and continue.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Stack -->
+    <section id="stack" class="section">
+      <h2 class="h2">The stack</h2>
+      <div class="stack">
+        <div class="stack-item">
+          <div class="stack-node">LLM</div>
+          <span>Reasoning</span>
+        </div>
+        <div class="stack-arrow">→</div>
+        <div class="stack-item">Planner</div>
+        <div class="stack-arrow">→</div>
+        <div class="stack-item">Runner</div>
+        <div class="stack-arrow">→</div>
+        <div class="stack-item">Verifier</div>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section id="demo" class="section">
+      <h2 class="h2">Live demo: Find the weather</h2>
+      <p class="section-tag">Click below to watch an agent execute a goal</p>
+      <div class="demo">
+        <button class="btn btn-secondary" id="runDemo">Run Agent</button>
+        <div class="agent-console demo-console">
+          <div class="console-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="console-title">demo-agent</span>
+          </div>
+          <div class="console-body">
+            <div class="trace" id="demo-trace">Type to begin...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <h2 class="h2">Ready to build?</h2>
+      <form class="form" id="contactForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field full-width">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </div>
+          <div class="field full-width">
+            <button type="submit" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>DEPLORABLE</h3>
+        <p>AI agents for production workflows</p>
+      </div>
+      <div class="footer-links">
+        <a href="#what">What</a>
+        <a href="#stack">Stack</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 Deplorable. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
