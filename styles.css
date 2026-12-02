@@ -64,10 +64,19 @@ section { padding: var(--gap) 0; }
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: 0.1em;
+}
+
+.logo img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .nav-links {
