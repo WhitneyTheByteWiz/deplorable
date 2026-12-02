@@ -1,7 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <circle cx="50" cy="50" r="45" stroke="var(--color-primary)" stroke-width="4"/>
-  <path d="M50 15 L85 50 L50 85 L15 50 Z" fill="var(--color-primary)" />
-  <circle cx="50" cy="50" r="12" fill="var(--color-primary)" />
-  <path d="M50 30 L65 50 L50 70 L35 50 Z" fill="var(--color-bg)" />
-  <circle cx="50" cy="50" r="4" fill="var(--color-primary)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Swarm AI Logo -->
+  <!-- Hexagon with inner network -->
+  <defs>
+    <linearGradient id="swarmGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4fc3f7"/>
+      <stop offset="100%" stop-color="#29b6f6"/>
+    </linearGradient>
+    <radialGradient id="swarmCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e0e0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer hexagon -->
+  <polygon points="50,8 92,25 92,75 50,92 8,75 8,25" fill="url(#swarmGradient)" stroke="none"/>
+  
+  <!-- Inner hexagon (smaller) -->
+  <polygon points="50,20 80,30 80,70 50,80 20,70 20,30" fill="#0a0a0a" stroke="none"/>
+  
+  <!-- Center circle -->
+  <circle cx="50" cy="50" r="8" fill="url(#swarmCenter)" stroke="none"/>
+  
+  <!-- Swarm dots (representing AI agents) -->
+  <circle cx="50" cy="15" r="3" fill="#ffab00"/>
+  <circle cx="50" cy="85" r="3" fill="#ffab00"/>
+  <circle cx="15" cy="50" r="3" fill="#ffab00"/>
+  <circle cx="85" cy="50" r="3" fill="#ffab00"/>
+  <circle cx="35" cy="35" r="2" fill="#ffab00"/>
+  <circle cx="65" cy="65" r="2" fill="#ffab00"/>
 </svg>
