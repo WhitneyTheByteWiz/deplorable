@@ -3,147 +3,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Swarm AI - Build autonomous AI agents that think, act, and verify. Craft collective intelligence for complex workflows.">
-  <title>Swarm AI — AI Agents</title>
+  <meta name="description" content="Swarm — autonomous AI agents that work like bees. Scouts survey, workers swarm, soldiers verify, and nothing half-built leaves the hive.">
+  <title>Swarm — The Bee-Brained Agent Stack</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="swarm.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="header">
-    <nav class="nav">
-      <a href="#/" class="logo"><img src="swarm.jpg" alt="Swarm AI Logo" onerror="this.src='swarm.svg'; this.onerror=null"><span>SWARM</span></a>
-      <div class="nav-links">
-        <a href="#what">What</a>
-        <a href="#stack">Stack</a>
-        <a href="#demo">Demo</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <a href="#contact" class="cta">Book a Demo</a>
-    </nav>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm" onerror="this.src='swarm.svg'; this.onerror=null">
+        <span class="brand-word">SWARM</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#hive">The hive</a>
+        <a href="#cycle">Cycle</a>
+        <a href="#behavior">Behavior</a>
+        <a href="#work">Watch it work</a>
+      </nav>
+      <a class="btn btn-solid btn-sm" href="#work">Release the swarm</a>
+    </div>
   </header>
 
-  <main>
-    <!-- Hero -->
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <h1 class="h1">Agents that act, not just respond</h1>
-          <p class="lead">We build autonomous AI agents for complex workflows. From planning to verification, they work with precision in your systems.</p>
-          <a href="#contact" class="btn btn-primary">Start Building</a>
+      <canvas class="comb" id="comb" aria-hidden="true"></canvas>
+      <div class="sky" id="sky" aria-hidden="true"></div>
+
+      <div class="wrap hero-in">
+        <p class="hero-kicker">Autonomous AI agents, hive work ethic</p>
+
+        <h1 class="wordmark" aria-label="Swarm">
+          <span style="--i:0">S</span><span style="--i:1">W</span><span style="--i:2">A</span><span style="--i:3">R</span><span style="--i:4">M</span>
+        </h1>
+
+        <p class="hero-lede">Agents that swarm a task and finish it.</p>
+        <p class="hero-sub">Scouts survey, workers carry it out, soldiers kill every wrong turn, and the queen counts what is actually done. Nothing half-built leaves the hive.</p>
+
+        <div class="hero-do">
+          <a class="btn btn-solid" href="#work">Release the swarm</a>
+          <a class="btn btn-line" href="#hive">Tour the hive</a>
         </div>
-        <div class="hero-frame">
-          <div class="agent-console">
-            <div class="console-header">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="console-title">agent-trace</span>
+      </div>
+
+      <div class="honey-stripes" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ THE HIVE ============ -->
+    <section class="sec" id="hive">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>The hive</h2>
+          <p>Six roles, one job. Every agent has a caste, a tool, and a way to prove it finished.</p>
+        </div>
+
+        <ul class="comb-grid">
+          <li class="cell reveal" style="--d:0">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z" /><circle cx="16" cy="16" r="4"/></svg>
+              <h3>Scouts</h3>
+              <p>They survey the terrain before anything moves. Sources, APIs, shape of the problem.</p>
             </div>
-            <div class="console-body">
-              <div class="trace" id="trace"></div>
+          </li>
+          <li class="cell reveal" style="--d:1">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><path d="M16 10v12M10 16h12"/></svg>
+              <h3>Workers</h3>
+              <p>Hundreds run in parallel. Each carries one step to completion, then reports back.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:2">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><path d="M8 12h16M16 8v16"/></svg>
+              <h3>Soldiers</h3>
+              <p>They guard the result. A step that cannot be verified gets torn down and redone.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:3">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 9v14M9 16h14"/></svg>
+              <h3>The queen</h3>
+              <p>One brain that assigns work, tracks every step, and knows what is still unfinished.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:4">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><path d="M4 17l12-7 12 7M4 21l12 7 12-7"/></svg>
+              <h3>Comb memory</h3>
+              <p>The hive remembers what worked. Every run writes its lessons into the wax.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:5">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26L20 12M6 12h10v10"/><circle cx="22" cy="10" r="4"/></svg>
+              <h3>Tools</h3>
+              <p>APIs, browsers, databases, spreadsheets, your internal systems. Whatever the job needs.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CYCLE ============ -->
+    <section class="sec alt" id="cycle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>One cycle, no dead ends</h2>
+          <p>Directive in, finished work out. The loop never exits until the work is done.</p>
+        </div>
+
+        <ol class="cycle">
+          <li class="step reveal" style="--d:0"><span class="n">01</span><h3>Directive</h3><p>Give the queen a goal in plain words.</p></li>
+          <li class="step reveal" style="--d:1"><span class="n">02</span><h3>Scout</h3><p>Agents map the terrain and the available tools.</p></li>
+          <li class="step reveal" style="--d:2"><span class="n">03</span><h3>Assign</h3><p>Work splits into cells and goes out to workers.</p></li>
+          <li class="step reveal" style="--d:3"><span class="n">04</span><h3>Work</h3><p>Cells run in parallel and write to the comb.</p></li>
+          <li class="step reveal" style="--d:4"><span class="n">05</span><h3>Verify</h3><p>Soldiers check each step against the directive.</p></li>
+          <li class="step reveal" style="--d:5"><span class="n">06</span><h3>Done</h3><p>Fails loop back into assign. Passes leave the hive.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ BEHAVIOR ============ -->
+    <section class="sec" id="behavior">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Bee behavior</h2>
+          <p>The swarm copies the traits that make bees the most successful builders on earth.</p>
+        </div>
+
+        <div class="traits">
+          <article class="trait reveal" style="--d:0">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>Tireless</h3>
+              <p>Runs all night. Does not stop to ask whether it should keep going, and never calls it a day early.</p>
+            </div>
+          </article>
+          <article class="trait reveal" style="--d:1">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>Ruthless</h3>
+              <p>A failed approach gets abandoned, not defended. The hive re-plans and moves on within seconds.</p>
+            </div>
+          </article>
+          <article class="trait reveal" style="--d:2">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>Coordinated</h3>
+              <p>What one worker learns reaches all of them. No duplicated effort, no crossed wires, no wasted trips.</p>
+            </div>
+          </article>
+          <article class="trait reveal" style="--d:3">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>Precise</h3>
+              <p>Small increments, each verified. Nothing is guessed, and nothing is claimed that cannot be shown.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMO ============ -->
+    <section class="sec alt" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Watch the hive work</h2>
+          <p>A directive released against the comb. Watch the castes pick it up.</p>
+        </div>
+
+        <div class="demo">
+          <div class="demo-bar">
+            <span class="demo-label">hive run · directive 01</span>
+            <button class="btn btn-solid btn-sm" id="release" type="button">Release the swarm</button>
+          </div>
+          <div class="console" role="log" aria-live="polite" aria-label="Hive trace">
+            <div class="console-body" id="trace"></div>
+          </div>
+          <p class="demo-note" id="demoNote">Trace idle. Release the swarm to run it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="sec" id="contact">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Give the queen a directive</h2>
+          <p>Tell us the job. We will send back a plan for how the swarm would take it apart.</p>
+        </div>
+
+        <form class="form" id="form" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What we build -->
-    <section id="what" class="section">
-      <h2 class="h2">What we build</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Goal-oriented agents</h3>
-          <p>An autonomous agent that receives a goal, plans a path, and executes steps using tools until completion.</p>
-        </div>
-        <div class="card">
-          <h3>Tool integration</h3>
-          <p>Ahrefs, APIs, databases, browser automation — whatever tools your systems use, we integrate them.</p>
-        </div>
-        <div class="card">
-          <h3>Verification loops</h3>
-          <p>Every action has a verification step. What did we accomplish? Adjust and continue.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- The Stack -->
-    <section id="stack" class="section">
-      <h2 class="h2">The stack</h2>
-      <div class="stack">
-        <div class="stack-item">
-          <div class="stack-node">LLM</div>
-          <span>Reasoning</span>
-        </div>
-        <div class="stack-arrow">→</div>
-        <div class="stack-item">Planner</div>
-        <div class="stack-arrow">→</div>
-        <div class="stack-item">Runner</div>
-        <div class="stack-arrow">→</div>
-        <div class="stack-item">Verifier</div>
-      </div>
-    </section>
-
-    <!-- Live Demo -->
-    <section id="demo" class="section">
-      <h2 class="h2">Live demo: Find the weather</h2>
-      <p class="section-tag">Click below to watch an agent execute a goal</p>
-      <div class="demo">
-        <button class="btn btn-secondary" id="runDemo">Run Agent</button>
-        <div class="agent-console demo-console">
-          <div class="console-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="console-title">demo-agent</span>
-          </div>
-          <div class="console-body">
-            <div class="trace" id="demo-trace">Type to begin...</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <h2 class="h2">Ready to build?</h2>
-      <form class="form" id="contactForm">
-        <div class="form-grid">
           <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
+            <label for="f-msg">The directive</label>
+            <textarea id="f-msg" name="message" rows="4" required placeholder="What should the swarm finish?"></textarea>
           </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-          </div>
-          <div class="field full-width">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" required></textarea>
-          </div>
-          <div class="field full-width">
-            <button type="submit" class="btn btn-primary">Send</button>
-          </div>
-        </div>
-      </form>
+          <button class="btn btn-solid" type="submit">Send to the hive</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
     </section>
+
   </main>
 
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3>SWARM</h3>
-        <p>AI agents for production workflows</p>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm" onerror="this.style.display='none'">
+        <span class="brand-word">SWARM</span>
       </div>
-      <div class="footer-links">
-        <a href="#what">What</a>
-        <a href="#stack">Stack</a>
-        <a href="#demo">Demo</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="footer-copy">
-        <p>&copy; 2026 Swarm AI. All rights reserved.</p>
-      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#hive">The hive</a>
+        <a href="#cycle">Cycle</a>
+        <a href="#behavior">Behavior</a>
+        <a href="#work">Watch it work</a>
+      </nav>
+      <p class="foot-copy">Swarm. Built by agents that do not stop.</p>
     </div>
   </footer>
 
