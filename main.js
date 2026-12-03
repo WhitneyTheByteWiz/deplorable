@@ -10,11 +10,19 @@
     img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; };
   };
 
+  /* viewport cached once — reading innerWidth per frame forces a sync layout */
+  var vw = window.innerWidth, vh = window.innerHeight, vTimer = 0;
+  function measureVW() { vw = window.innerWidth; vh = window.innerHeight; }
+  window.addEventListener('resize', function () { clearTimeout(vTimer); vTimer = setTimeout(measureVW, 150); });
+  if (window.visualViewport && window.visualViewport.addEventListener) {
+    window.visualViewport.addEventListener('resize', measureVW);
+  }
+
   /* ---------------- comb background ---------------- */
   var comb = document.getElementById('comb');
   if (comb && !reduce) {
     var ctx = comb.getContext('2d');
-    var tile = null, tileSize = 96, pat = null, rip = null;
+    var tile = null, tileSize = 96, pat = null, rip = null, bg = null;
     var cw = 0, ch = 0;
 
     function hex(g, cx, cy, r) {
@@ -61,18 +69,25 @@
     }
 
     function sizeComb() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       var w = comb.clientWidth, h = comb.clientHeight;
       if (w === cw && h === ch) return;
       cw = w; ch = h;
       comb.width = Math.round(w * dpr);
       comb.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // rasterize the static honeycomb once into an offscreen canvas
+      bg.width = comb.width; bg.height = comb.height;
+      var bgc = bg.getContext('2d');
+      bgc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bgc.fillStyle = pat;
+      bgc.fillRect(0, 0, w, h);
       ctx.fillStyle = pat;
     }
 
     buildTile();
     buildRipple();
+    bg = document.createElement('canvas');
     sizeComb();
 
     var rTimer = 0;
@@ -96,7 +111,7 @@
       t += 0.004 * (step / 16.7);
       var w = cw, h = ch;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(bg, 0, 0);
 
       var rx = w * (0.5 + 0.34 * Math.cos(t));
       var ry = h * (0.46 + 0.3 * Math.sin(t * 0.8));
@@ -130,7 +145,7 @@
       el.className = 'bee';
       el.innerHTML = BEE_SVG;
       sky.appendChild(el);
-      var W = window.innerWidth, H = window.innerHeight;
+      var W = vw, H = vh;
       return {
         el: el,
         x: Math.random() * W,
@@ -153,7 +168,7 @@
     }
 
     function move(t) {
-      var W = window.innerWidth, H = window.innerHeight;
+      var W = vw, H = vh;
       for (var i = 0; i < bees.length; i++) {
         var e = bees[i];
         e.a += e.turn + Math.sin(t * 0.7 + i) * 0.02;
@@ -202,37 +217,39 @@
   var topIn = document.getElementById('topIn');
   var navToggle = document.getElementById('navToggle');
   var navSheet = document.getElementById('navSheet');
+  var sheetOpen = false;
   var closeSheet = function () {
     if (!navSheet) return;
+    sheetOpen = false;
     navSheet.setAttribute('data-open', 'false');
     if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
     if (topIn) topIn.removeAttribute('data-open');
+    document.body.style.overflow = '';
+    // only move focus when actually closing the sheet, not on a link tap mid-navigation
+    if (document.activeElement === document.body && navToggle && window.matchMedia('(max-width: 860px)').matches) {
+      navToggle.focus();
+    }
   };
   if (navToggle) {
     navToggle.addEventListener('click', function () {
-      var open = navSheet.getAttribute('data-open') === 'true';
-      navSheet.setAttribute('data-open', String(!open));
-      navToggle.setAttribute('aria-expanded', String(!open));
-      if (topIn) { open ? topIn.removeAttribute('data-open') : topIn.setAttribute('data-open', 'true'); }
+      sheetOpen = navSheet.getAttribute('data-open') !== 'true';
+      navSheet.setAttribute('data-open', String(sheetOpen));
+      navToggle.setAttribute('aria-expanded', String(sheetOpen));
+      if (topIn) { sheetOpen ? topIn.setAttribute('data-open', 'true') : topIn.removeAttribute('data-open'); }
+      document.body.style.overflow = sheetOpen ? 'hidden' : '';
     });
-    navSheet.addEventListener('click', function (e) { if (e.target.closest('a')) closeSheet(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    navSheet.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        closeSheet();
+        if (e.target.closest('a')) e.target.focus();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sheetOpen) closeSheet();
+    });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) closeSheet();
+      if (vw > 860) closeSheet();
     });
-  }
-
-  /* ---------------- current section (home page only) ---------------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  if ('IntersectionObserver' in window && sections.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var i = sections.indexOf(en.target);
-        if (i > -1) navLinks[i].setAttribute('aria-current', String(en.isIntersecting));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { if (s) spy.observe(s); });
   }
 
   /* ---------------- hive trace ---------------- */
@@ -358,6 +375,7 @@
   if (release) release.addEventListener('click', run);
 
   /* ---------------- form ---------------- */
+  var form = document.getElementById('form');
   var status = document.getElementById('formStatus');
   var submit = document.getElementById('submit');
 
@@ -397,8 +415,8 @@
         if (firstBad) firstBad.el.focus();
         return;
       }
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
+      var name = form.elements.namedItem('name').value.trim();
+      var email = form.elements.namedItem('email').value.trim();
       status.setAttribute('data-kind', 'ok');
       status.textContent = 'Directive received, ' + name + '. A scout will reply to ' + email + '.';
       if (submit) { submit.setAttribute('aria-busy', 'true'); submit.disabled = true; }
