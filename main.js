@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = mq.matches;
 
   /* ---------------- comb background ---------------- */
   var comb = document.getElementById('comb');
@@ -49,9 +50,23 @@
     sizeComb();
     window.addEventListener('resize', sizeComb);
 
-    var t = 0, t0 = performance.now();
+    var live = true, t = 0, last = 0;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        live = en[0].isIntersecting;
+      }, { threshold: 0 }).observe(comb);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && live) last = 0;
+    });
+
     (function loop(now) {
-      t += 0.004;
+      requestAnimationFrame(loop);
+      if (!live || document.hidden) { last = now; return; }
+      if (!last) last = now;
+      var step = Math.min(now - last, 60);
+      last = now;
+      t += 0.004 * (step / 16.7);
       var w = comb.clientWidth, h = comb.clientHeight;
       ctx.clearRect(0, 0, w, h);
       var pat = ctx.createPattern(tile, 'repeat');
@@ -70,9 +85,7 @@
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
-
-      requestAnimationFrame(loop);
-    })(t0);
+    })(0);
   }
 
   /* ---------------- flying bees ---------------- */
@@ -111,7 +124,14 @@
 
     for (var b = 0; b < COUNT; b++) bees.push(makeBee());
 
+    var fly = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { fly = en[0].isIntersecting; }, { threshold: 0 }).observe(sky);
+    }
+
     function flight(now) {
+      requestAnimationFrame(flight);
+      if (!fly || document.hidden) return;
       var t = now / 1000;
       var W = window.innerWidth, H = window.innerHeight;
       for (var i = 0; i < bees.length; i++) {
@@ -128,9 +148,13 @@
           'translate(' + (e.x - 13).toFixed(1) + 'px,' + (e.y - 13).toFixed(1) + 'px) rotate(' +
           (e.a * 180 / Math.PI + 90).toFixed(1) + 'deg) scale(' + (e.sp > 1.2 ? 1.15 : 0.85).toFixed(2) + ')';
       }
-      requestAnimationFrame(flight);
     }
     requestAnimationFrame(flight);
+  }
+
+  // follow the user if they change the setting mid-session
+  if (mq.addEventListener) {
+    mq.addEventListener('change', function (e) { reduce = e.matches; location.reload(); });
   }
 
   /* ---------------- reveal on scroll ---------------- */
@@ -144,6 +168,43 @@
     rev.forEach(function (el) { io.observe(el); });
   } else {
     rev.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------------- mobile nav ---------------- */
+  var topIn = document.getElementById('topIn');
+  var navToggle = document.getElementById('navToggle');
+  var navSheet = document.getElementById('navSheet');
+  var closeSheet = function () {
+    if (!navSheet) return;
+    navSheet.setAttribute('data-open', 'false');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    if (topIn) topIn.removeAttribute('data-open');
+  };
+  if (navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = navSheet.getAttribute('data-open') === 'true';
+      navSheet.setAttribute('data-open', String(!open));
+      navToggle.setAttribute('aria-expanded', String(!open));
+      if (topIn) { open ? topIn.removeAttribute('data-open') : topIn.setAttribute('data-open', 'true'); }
+    });
+    navSheet.addEventListener('click', function (e) { if (e.target.closest('a')) closeSheet(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) closeSheet();
+    });
+  }
+
+  /* ---------------- current section ---------------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = sections.indexOf(en.target);
+        if (i > -1) navLinks[i].setAttribute('aria-current', String(en.isIntersecting));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) spy.observe(s); });
   }
 
   /* ---------------- hive trace ---------------- */
@@ -201,19 +262,33 @@
     })();
   }
 
+  function progress(i) {
+    if (!noteEl) return;
+    if (i >= SCRIPT.length) {
+      noteEl.textContent = 'Directive complete. 6 cells, 1 torn down and rebuilt.';
+      return;
+    }
+    noteEl.textContent = 'Swarm working — ' + i + ' of ' + SCRIPT.length + ' steps.';
+  }
+
   function run() {
     if (running) return;
     running = true;
-    if (release) release.disabled = true;
+    if (release) { release.disabled = true; release.setAttribute('aria-busy', 'true'); release.textContent = 'Swarm working'; }
     traceEl.innerHTML = '';
-    if (noteEl) noteEl.textContent = 'Swarm released. Working...';
+    progress(0);
     var i = 0;
 
     (function next() {
       if (i >= SCRIPT.length) {
         running = false;
-        if (release) { release.disabled = false; release.textContent = 'Run it again'; }
-        if (noteEl) noteEl.textContent = 'Directive complete. 6 cells, 1 torn down and rebuilt.';
+        if (release) {
+          release.disabled = false;
+          release.removeAttribute('aria-busy');
+          release.textContent = 'Run it again';
+          release.classList.add('is-done');
+          setTimeout(function () { release.classList.remove('is-done'); }, 1200);
+        }
         return;
       }
       var node = line(i);
@@ -225,7 +300,8 @@
       typeDelayed(msg, full, 12, function () {
         traceEl.scrollTop = traceEl.scrollHeight;
         i++;
-        setTimeout(next, i === 1 ? 0 : 260);
+        progress(i);
+        setTimeout(next, i === 1 ? 0 : 220);
       });
     })();
   }
@@ -236,18 +312,53 @@
   /* ---------------- form ---------------- */
   var form = document.getElementById('form');
   var status = document.getElementById('formStatus');
+  var submit = document.getElementById('submit');
+
+  var FIELDS = [
+    { el: document.getElementById('f-name'), wrap: document.getElementById('wrap-name'), err: document.getElementById('err-name'), bad: 'The hive needs a name to answer to.' },
+    { el: document.getElementById('f-email'), wrap: document.getElementById('wrap-email'), err: document.getElementById('err-email'), bad: 'A valid email, or the scout cannot reply.' },
+    { el: document.getElementById('f-msg'), wrap: document.getElementById('wrap-msg'), err: document.getElementById('err-msg'), bad: 'Give the queen a directive.' }
+  ];
+
+  function check(f) {
+    var v = f.el.value.trim();
+    var ok = !!v && (f.el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+    f.wrap.setAttribute('data-invalid', String(!ok));
+    f.el.setAttribute('aria-invalid', String(!ok));
+    f.err.textContent = ok ? '' : f.bad;
+    return ok;
+  }
+
+  FIELDS.forEach(function (f) {
+    if (!f.el) return;
+    var clear = function () {
+      if (f.wrap.getAttribute('data-invalid') === 'true') check(f);
+      if (status && status.getAttribute('data-kind') === 'error') status.textContent = '';
+    };
+    f.el.addEventListener('input', clear);
+    f.el.addEventListener('blur', function () { if (f.el.value.trim()) check(f); });
+  });
+
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
-      var msg = form.elements.message.value.trim();
-      if (!name || !email || !msg) {
-        status.textContent = 'The queen needs all three fields before she will dispatch.';
+      var allOk = FIELDS.map(check).every(Boolean);
+      if (!allOk) {
+        status.setAttribute('data-kind', 'error');
+        status.textContent = 'Fields marked need attention before the swarm will dispatch.';
+        var firstBad = FIELDS.filter(function (f) { return f.wrap.getAttribute('data-invalid') === 'true'; })[0];
+        if (firstBad) firstBad.el.focus();
         return;
       }
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      status.setAttribute('data-kind', 'ok');
       status.textContent = 'Directive received, ' + name + '. A scout will reply to ' + email + '.';
-      form.reset();
+      if (submit) { submit.setAttribute('aria-busy', 'true'); submit.disabled = true; }
+      setTimeout(function () {
+        if (submit) { submit.disabled = false; submit.removeAttribute('aria-busy'); submit.textContent = 'Sent'; }
+        form.reset();
+      }, 700);
     });
   }
 })();

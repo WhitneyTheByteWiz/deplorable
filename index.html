@@ -3,22 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Swarm — autonomous AI agents that work like bees. Scouts survey, workers swarm, soldiers verify, and nothing half-built leaves the hive.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17120a">
   <title>Swarm — The Bee-Brained Agent Stack</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Swarm — autonomous AI agents that work like bees. Scouts survey, workers swarm, soldiers verify, and nothing half-built leaves the hive.">
+  <link rel="canonical" href="https://whitneythebytewiz.github.io/deplorable/">
   <link rel="icon" type="image/svg+xml" href="swarm.svg">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Swarm — The Bee-Brained Agent Stack">
+  <meta property="og:description" content="Autonomous AI agents that work like bees: scouts survey, workers swarm, soldiers verify, and the queen counts what is actually done.">
+  <meta property="og:url" content="https://whitneythebytewiz.github.io/deplorable/">
+  <meta property="og:image" content="https://whitneythebytewiz.github.io/deplorable/swarm.svg">
+  <meta property="og:site_name" content="Swarm">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Swarm — The Bee-Brained Agent Stack">
+  <meta name="twitter:description" content="Agents that swarm a task and finish it.">
+  <meta name="twitter:image" content="https://whitneythebytewiz.github.io/deplorable/swarm.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Swarm","description":"Autonomous AI agents that work like bees — scouts, workers, soldiers, and one queen.","url":"https://whitneythebytewiz.github.io/deplorable/"}
+  </script>
+  <script>
+    window.__brandImg = function (img) { img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; }; };
+  </script>
 </head>
 <body>
 
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top" id="top">
-    <div class="wrap top-in">
+    <div class="wrap top-in" id="topIn">
       <a class="brand" href="#top">
-        <img class="brand-mark" src="swarm.jpg" alt="Swarm" onerror="this.src='swarm.svg'; this.onerror=null">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="window.__brandImg(this)">
         <span class="brand-word">SWARM</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -27,8 +46,21 @@
         <a href="#behavior">Behavior</a>
         <a href="#work">Watch it work</a>
       </nav>
-      <a class="btn btn-solid btn-sm" href="#work">Release the swarm</a>
+      <a class="btn btn-solid btn-sm top-cta" href="#work">Release the swarm</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet">
+        <span class="bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        Menu
+      </button>
     </div>
+    <nav class="nav-sheet" id="navSheet" aria-label="Mobile">
+      <ul>
+        <li><a href="#hive">The hive</a></li>
+        <li><a href="#cycle">Cycle</a></li>
+        <li><a href="#behavior">Behavior</a></li>
+        <li><a href="#work">Watch it work</a></li>
+        <li><a href="#contact">Directive</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">
@@ -185,8 +217,8 @@
             <span class="demo-label">hive run · directive 01</span>
             <button class="btn btn-solid btn-sm" id="release" type="button">Release the swarm</button>
           </div>
-          <div class="console" role="log" aria-live="polite" aria-label="Hive trace">
-            <div class="console-body" id="trace"></div>
+          <div class="console">
+            <div class="console-body" id="trace" tabindex="0" role="log" aria-live="polite" aria-label="Hive trace"></div>
           </div>
           <p class="demo-note" id="demoNote">Trace idle. Release the swarm to run it.</p>
         </div>
@@ -203,21 +235,24 @@
 
         <form class="form" id="form" novalidate>
           <div class="fields">
-            <div class="field">
-              <label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <div class="field" id="wrap-name">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="err-name">
+              <span class="err" id="err-name"></span>
             </div>
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <div class="field" id="wrap-email">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="err-email">
+              <span class="err" id="err-email"></span>
             </div>
           </div>
-          <div class="field">
-            <label for="f-msg">The directive</label>
-            <textarea id="f-msg" name="message" rows="4" required placeholder="What should the swarm finish?"></textarea>
+          <div class="field" id="wrap-msg">
+            <label for="f-msg">The directive <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-msg" name="message" rows="4" required aria-required="true" aria-describedby="err-msg" placeholder="What should the swarm finish?"></textarea>
+            <span class="err" id="err-msg"></span>
           </div>
-          <button class="btn btn-solid" type="submit">Send to the hive</button>
-          <p class="form-status" id="formStatus" role="status"></p>
+          <button class="btn btn-solid" type="submit" id="submit">Send to the hive</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -227,7 +262,7 @@
   <footer class="foot">
     <div class="wrap foot-in">
       <div class="foot-brand">
-        <img class="brand-mark" src="swarm.jpg" alt="Swarm" onerror="this.style.display='none'">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="this.style.display='none'">
         <span class="brand-word">SWARM</span>
       </div>
       <nav class="foot-nav" aria-label="Footer">
