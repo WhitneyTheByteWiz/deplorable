@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17120a">
+  <title>The hive — the six castes of a Swarm</title>
+  <meta name="description" content="Scouts, workers, soldiers, the queen, comb memory and tools — the six castes that make up an autonomous Swarm agent.">
+  <link rel="canonical" href="https://whitneythebytewiz.github.io/deplorable/hive.html">
+  <link rel="icon" type="image/svg+xml" href="swarm.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The hive — the six castes of a Swarm">
+  <meta property="og:description" content="Scouts, workers, soldiers, the queen, comb memory and tools — the six castes that make up an autonomous Swarm agent.">
+  <meta property="og:url" content="https://whitneythebytewiz.github.io/deplorable/hive.html">
+  <meta property="og:image" content="https://whitneythebytewiz.github.io/deplorable/og-card.png">
+  <meta property="og:site_name" content="Swarm">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>window.__brandImg = function (img) { img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; }; };</script>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap top-in" id="topIn">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="window.__brandImg(this)">
+        <span class="brand-word">SWARM</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="hive.html" aria-current="page">The hive</a>
+        <a href="cycle.html">Cycle</a>
+        <a href="behavior.html">Behavior</a>
+        <a href="work.html">Watch it work</a>
+      </nav>
+      <a class="btn btn-solid btn-sm top-cta" href="contact.html">Book a demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet">
+        <span class="bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        Menu
+      </button>
+    </div>
+    <nav class="nav-sheet" id="navSheet" aria-label="Mobile">
+      <ul>
+        <li><a href="hive.html" aria-current="page">The hive</a></li>
+        <li><a href="cycle.html">Cycle</a></li>
+        <li><a href="behavior.html">Behavior</a></li>
+        <li><a href="work.html">Watch it work</a></li>
+        <li><a href="contact.html">Directive</a></li>
+        <li><a class="btn btn-solid sheet-cta" href="contact.html">Book a demo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="page-kicker">Chapter one</p>
+        <h1 class="page-title">The hive</h1>
+        <p class="page-lede">Six roles, one job. Every agent has a caste, a tool, and a way to prove it finished.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <ul class="comb-grid">
+          <li class="cell reveal" style="--d:0">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><circle cx="16" cy="16" r="4"/></svg>
+              <h3>Scouts</h3>
+              <p>They survey the terrain before anything moves. Sources, APIs, the shape of the problem, and which tools are actually reachable.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:1">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><path d="M16 10v12M10 16h12"/></svg>
+              <h3>Workers</h3>
+              <p>Hundreds run in parallel. Each carries one cell of work to completion, writes the result into the comb, and reports back.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:2">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><path d="M8 12h16M16 8v16"/></svg>
+              <h3>Soldiers</h3>
+              <p>They guard the result. A step that cannot be verified is torn down where it stands and the cell is sent back to assign.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:3">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 9v14M9 16h14"/></svg>
+              <h3>The queen</h3>
+              <p>One brain that assigns work, watches every cell, and knows precisely what is still unfinished. Nothing leaves her blind.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:4">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v14l-12 7L4 24V10z"/><path d="M4 17l12-7 12 7M4 21l12 7 12-7"/></svg>
+              <h3>Comb memory</h3>
+              <p>The hive remembers what worked. Every run writes its lessons into the wax, so the next directive starts further along.</p>
+            </div>
+          </li>
+          <li class="cell reveal" style="--d:5">
+            <div class="cell-in">
+              <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26L20 12M6 12h10v10"/><circle cx="22" cy="10" r="4"/></svg>
+              <h3>Tools</h3>
+              <p>APIs, browsers, databases, spreadsheets, your internal systems. Whatever the job needs, the worker is handed the key.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Why castes and not a monolith</h2>
+          <p>A single agent that plans, works and judges itself will quietly agree with its own bad ideas.</p>
+        </div>
+        <div class="prose">
+          <p>Separating the castes buys two things a monolithic agent cannot fake. First, <strong>parallelism</strong>: a worker never waits for the whole plan to finish before starting its cell. Second, <strong>antagonism</strong>: the soldier that checks a worker's output did not write it, and has no stake in defending it.</p>
+          <p>The queen is the only caste that holds the whole directive. She is also the only one allowed to declare it done. Everyone else reports facts up.</p>
+        </div>
+        <p class="sec-cta"><a class="btn btn-line" href="cycle.html">See how the castes hand off</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="this.style.display='none'">
+        <span class="brand-word">SWARM</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="hive.html" aria-current="page">The hive</a>
+        <a href="cycle.html">Cycle</a>
+        <a href="behavior.html">Behavior</a>
+        <a href="work.html">Watch it work</a>
+        <a href="contact.html">Directive</a>
+      </nav>
+      <p class="foot-copy">Swarm. Built by agents that do not stop.</p>
+    </div>
+  </footer>
+
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+  <script src="main.js"></script>
+</body>
+</html>

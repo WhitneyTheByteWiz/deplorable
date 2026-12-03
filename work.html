@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17120a">
+  <title>Watch it work — a live hive run</title>
+  <meta name="description" content="Release a swarm against a directive and watch the castes pick it up, including a cell that fails verification and is rebuilt.">
+  <link rel="canonical" href="https://whitneythebytewiz.github.io/deplorable/work.html">
+  <link rel="icon" type="image/svg+xml" href="swarm.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Watch it work — a live hive run">
+  <meta property="og:description" content="Release a swarm against a directive and watch the castes pick it up, including a cell that fails verification and is rebuilt.">
+  <meta property="og:url" content="https://whitneythebytewiz.github.io/deplorable/work.html">
+  <meta property="og:image" content="https://whitneythebytewiz.github.io/deplorable/og-card.png">
+  <meta property="og:site_name" content="Swarm">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>window.__brandImg = function (img) { img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; }; };</script>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap top-in" id="topIn">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="window.__brandImg(this)">
+        <span class="brand-word">SWARM</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="hive.html">The hive</a>
+        <a href="cycle.html">Cycle</a>
+        <a href="behavior.html">Behavior</a>
+        <a href="work.html" aria-current="page">Watch it work</a>
+      </nav>
+      <a class="btn btn-solid btn-sm top-cta" href="contact.html">Book a demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet">
+        <span class="bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        Menu
+      </button>
+    </div>
+    <nav class="nav-sheet" id="navSheet" aria-label="Mobile">
+      <ul>
+        <li><a href="hive.html">The hive</a></li>
+        <li><a href="cycle.html">Cycle</a></li>
+        <li><a href="behavior.html">Behavior</a></li>
+        <li><a href="work.html" aria-current="page">Watch it work</a></li>
+        <li><a href="contact.html">Directive</a></li>
+        <li><a class="btn btn-solid sheet-cta" href="contact.html">Book a demo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="page-kicker">Chapter four</p>
+        <h1 class="page-title">Watch it work</h1>
+        <p class="page-lede">A directive released against the comb. Watch the castes pick it up — including the cell that fails.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="demo">
+          <div class="demo-bar">
+            <span class="demo-label">hive run · directive 01</span>
+            <button class="btn btn-solid btn-sm" id="release" type="button">Release the swarm</button>
+          </div>
+          <div class="console">
+            <div class="console-body" id="trace" tabindex="0" role="log" aria-label="Hive trace"></div>
+          </div>
+          <p class="demo-note" id="demoNote">Trace idle. Release the swarm to run it.</p>
+          <div class="sr-only" role="status" aria-live="polite" id="srStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What to look for</h2>
+          <p>Three things separate a hive from a chatbot.</p>
+        </div>
+        <div class="traits">
+          <article class="trait reveal" style="--d:0">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>The failure</h3>
+              <p>Cell 3 is torn down mid-run and re-dispatched with a narrower scope. That is the loop working, not breaking.</p>
+            </div>
+          </article>
+          <article class="trait reveal" style="--d:1">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>The evidence</h3>
+              <p>Every line carries what was actually found or run, not a confident summary of it.</p>
+            </div>
+          </article>
+          <article class="trait reveal" style="--d:2">
+            <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l42 24v44L50 96 8 72V28z"/></svg>
+            <div>
+              <h3>The exit</h3>
+              <p>The hive only reports done once a soldier has signed the work off. Until then it keeps going.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="this.style.display='none'">
+        <span class="brand-word">SWARM</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="hive.html">The hive</a>
+        <a href="cycle.html">Cycle</a>
+        <a href="behavior.html">Behavior</a>
+        <a href="work.html" aria-current="page">Watch it work</a>
+        <a href="contact.html">Directive</a>
+      </nav>
+      <p class="foot-copy">Swarm. Built by agents that do not stop.</p>
+    </div>
+  </footer>
+
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+  <script src="main.js"></script>
+</body>
+</html>

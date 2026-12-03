@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17120a">
+  <title>The cycle — directive in, finished work out</title>
+  <meta name="description" content="Six steps: directive, scout, assign, work, verify, done. The loop re-enters at assign on failure and only exits when the work is finished.">
+  <link rel="canonical" href="https://whitneythebytewiz.github.io/deplorable/cycle.html">
+  <link rel="icon" type="image/svg+xml" href="swarm.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The cycle — directive in, finished work out">
+  <meta property="og:description" content="Six steps: directive, scout, assign, work, verify, done. The loop re-enters at assign on failure and only exits when the work is finished.">
+  <meta property="og:url" content="https://whitneythebytewiz.github.io/deplorable/cycle.html">
+  <meta property="og:image" content="https://whitneythebytewiz.github.io/deplorable/og-card.png">
+  <meta property="og:site_name" content="Swarm">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>window.__brandImg = function (img) { img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; }; };</script>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap top-in" id="topIn">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="window.__brandImg(this)">
+        <span class="brand-word">SWARM</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="hive.html">The hive</a>
+        <a href="cycle.html" aria-current="page">Cycle</a>
+        <a href="behavior.html">Behavior</a>
+        <a href="work.html">Watch it work</a>
+      </nav>
+      <a class="btn btn-solid btn-sm top-cta" href="contact.html">Book a demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet">
+        <span class="bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        Menu
+      </button>
+    </div>
+    <nav class="nav-sheet" id="navSheet" aria-label="Mobile">
+      <ul>
+        <li><a href="hive.html">The hive</a></li>
+        <li><a href="cycle.html" aria-current="page">Cycle</a></li>
+        <li><a href="behavior.html">Behavior</a></li>
+        <li><a href="work.html">Watch it work</a></li>
+        <li><a href="contact.html">Directive</a></li>
+        <li><a class="btn btn-solid sheet-cta" href="contact.html">Book a demo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="page-kicker">Chapter two</p>
+        <h1 class="page-title">The cycle</h1>
+        <p class="page-lede">Directive in, finished work out. The loop never exits until the work is done.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <ol class="cycle-wide">
+          <li class="wide reveal" style="--d:0">
+            <span class="n">01</span>
+            <div class="wide-body">
+              <h2>Directive</h2>
+              <p class="wide-lede">Give the queen a goal in plain words.</p>
+              <p>No schema, no prompt engineering, no YAML. You describe the outcome you want. The queen is responsible for turning it into work — if the directive is ambiguous, she asks one clarifying question rather than guessing.</p>
+            </div>
+          </li>
+          <li class="wide reveal" style="--d:1">
+            <span class="n">02</span>
+            <div class="wide-body">
+              <h2>Scout</h2>
+              <p class="wide-lede">Map the terrain and the reachable tools.</p>
+              <p>Scouts enumerate sources, probe which endpoints and credentials actually respond, and report the shape of the problem back to the queen. Nothing downstream trusts an unprobed resource.</p>
+            </div>
+          </li>
+          <li class="wide reveal" style="--d:2">
+            <span class="n">03</span>
+            <div class="wide-body">
+              <h2>Assign</h2>
+              <p class="wide-lede">Split the directive into cells and dispatch.</p>
+              <p>The queen breaks the goal into independent cells, each sized for one worker and one verifiable output. Cells that share no dependency go out at the same time.</p>
+            </div>
+          </li>
+          <li class="wide reveal" style="--d:3">
+            <span class="n">04</span>
+            <div class="wide-body">
+              <h2>Work</h2>
+              <p class="wide-lede">Cells execute in parallel and write to the comb.</p>
+              <p>Workers use their tools, produce their output, and store the evidence beside it — the source, the command, the timestamp. A cell without evidence is treated as unfinished.</p>
+            </div>
+          </li>
+          <li class="wide reveal" style="--d:4">
+            <span class="n">05</span>
+            <div class="wide-body">
+              <h2>Verify</h2>
+              <p class="wide-lede">Soldiers check every cell against the directive.</p>
+              <p>Verification is antagonistic by design: the soldier tries to break the claim, not to confirm it. Failures return to <span class="mono">assign</span> with the reason attached — there is no path from a failed cell to a shipped result.</p>
+            </div>
+          </li>
+          <li class="wide reveal" style="--d:5">
+            <span class="n">06</span>
+            <div class="wide-body">
+              <h2>Done</h2>
+              <p class="wide-lede">Verified work leaves the hive, and the comb remembers.</p>
+              <p>What failed and why is written into comb memory before the hive goes quiet, so the next directive on the same terrain starts further along instead of rediscovering the same dead end.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>The one rule that matters</h2>
+          <p>Nothing reaches <span class="mono">done</span> without passing verification. Everything else is detail.</p>
+        </div>
+        <p class="sec-cta"><a class="btn btn-solid" href="work.html">Watch a full run</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img class="brand-mark" src="swarm.jpg" alt="Swarm logo" onerror="this.style.display='none'">
+        <span class="brand-word">SWARM</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="hive.html">The hive</a>
+        <a href="cycle.html" aria-current="page">Cycle</a>
+        <a href="behavior.html">Behavior</a>
+        <a href="work.html">Watch it work</a>
+        <a href="contact.html">Directive</a>
+      </nav>
+      <p class="foot-copy">Swarm. Built by agents that do not stop.</p>
+    </div>
+  </footer>
+
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+  <script src="main.js"></script>
+</body>
+</html>

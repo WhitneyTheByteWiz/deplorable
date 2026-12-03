@@ -222,10 +222,10 @@
     });
   }
 
-  /* ---------------- current section ---------------- */
+  /* ---------------- current section (home page only) ---------------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && sections.length) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var i = sections.indexOf(en.target);
@@ -279,6 +279,7 @@
   }
 
   function idle() {
+    if (!traceEl) return;
     traceEl.innerHTML = '';
     var n = document.createElement('div');
     n.className = 'tl caret';
@@ -313,7 +314,7 @@
   }
 
   function run() {
-    if (running) return;
+    if (running || !traceEl) return;
     running = true;
     if (release) { release.disabled = true; release.setAttribute('aria-busy', 'true'); release.textContent = 'Swarm working'; }
     traceEl.innerHTML = '';
@@ -357,15 +358,15 @@
   if (release) release.addEventListener('click', run);
 
   /* ---------------- form ---------------- */
-  var form = document.getElementById('form');
   var status = document.getElementById('formStatus');
   var submit = document.getElementById('submit');
 
+  // only fields that actually exist on this page — the form lives on contact.html
   var FIELDS = [
     { el: document.getElementById('f-name'), wrap: document.getElementById('wrap-name'), err: document.getElementById('err-name'), bad: 'The hive needs a name to answer to.' },
     { el: document.getElementById('f-email'), wrap: document.getElementById('wrap-email'), err: document.getElementById('err-email'), bad: 'A valid email, or the scout cannot reply.' },
     { el: document.getElementById('f-msg'), wrap: document.getElementById('wrap-msg'), err: document.getElementById('err-msg'), bad: 'Give the queen a directive.' }
-  ];
+  ].filter(function (f) { return f.el && f.wrap && f.err; });
 
   function check(f) {
     var v = f.el.value.trim();
@@ -377,7 +378,7 @@
   }
 
   FIELDS.forEach(function (f) {
-    if (!f.el) return;
+    if (!f.el) return; // already filtered, kept for safety
     f.el.addEventListener('input', function () {
       if (f.wrap.getAttribute('data-invalid') === 'true') check(f);
       if (status && status.getAttribute('data-kind') === 'error') status.textContent = '';
@@ -392,7 +393,7 @@
       if (!allOk) {
         status.setAttribute('data-kind', 'error');
         status.textContent = 'Fields marked need attention before the swarm will dispatch.';
-        var firstBad = FIELDS.filter(function (f) { return f.wrap.getAttribute('data-invalid') === 'true'; })[0];
+        var firstBad = FIELDS.filter(function (f) { return f.wrap && f.wrap.getAttribute('data-invalid') === 'true'; })[0];
         if (firstBad) firstBad.el.focus();
         return;
       }
