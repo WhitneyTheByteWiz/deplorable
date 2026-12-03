@@ -5,27 +5,17 @@
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduce = mq.matches;
 
+  /* ---------------- brand image fallback (shared, no inline handlers) ---------------- */
+  window.__brandImg = function (img) {
+    img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; };
+  };
+
   /* ---------------- comb background ---------------- */
   var comb = document.getElementById('comb');
   if (comb && !reduce) {
     var ctx = comb.getContext('2d');
-    var tile = null, tileSize = 96, dpr = 1;
-
-    function buildTile() {
-      var c = document.createElement('canvas');
-      c.width = tileSize; c.height = tileSize * 1.732;
-      var g = c.getContext('2d');
-      g.strokeStyle = 'rgba(231,154,16,.20)';
-      g.lineWidth = 1;
-      var r = tileSize * 0.5, dx = tileSize * 0.75;
-      for (var i = -1; i <= 2; i++) {
-        for (var j = -1; j <= 3; j++) {
-          hex(g, dx * (i * 2) + (j % 2 ? dx : 0), r * j, r);
-          hex(g, dx * (i * 2 + 3) + (j % 2 ? dx : 0), r * j, r);
-        }
-      }
-      tile = c;
-    }
+    var tile = null, tileSize = 96, pat = null, rip = null;
+    var cw = 0, ch = 0;
 
     function hex(g, cx, cy, r) {
       g.beginPath();
@@ -38,27 +28,64 @@
       g.stroke();
     }
 
+    function buildTile() {
+      var c = document.createElement('canvas');
+      c.width = tileSize; c.height = Math.round(tileSize * 1.732);
+      var g = c.getContext('2d');
+      g.strokeStyle = 'rgba(231,154,16,.20)';
+      g.lineWidth = 1;
+      var r = tileSize * 0.5, dx = tileSize * 0.75;
+      for (var i = -1; i <= 2; i++) {
+        for (var j = -1; j <= 3; j++) {
+          hex(g, dx * (i * 2) + (j % 2 ? dx : 0), r * j, r);
+          hex(g, dx * (i * 2 + 3) + (j % 2 ? dx : 0), r * j, r);
+        }
+      }
+      tile = c;
+      pat = ctx.createPattern(tile, 'repeat');
+    }
+
+    // pre-render the ripple once; drawImage is far cheaper than rebuilding a gradient per frame
+    function buildRipple() {
+      var S = 512;
+      var c = document.createElement('canvas');
+      c.width = c.height = S;
+      var g = c.getContext('2d');
+      var grad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+      grad.addColorStop(0, 'rgba(255,198,61,.34)');
+      grad.addColorStop(0.45, 'rgba(231,154,16,.14)');
+      grad.addColorStop(1, 'rgba(231,154,16,0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, S, S);
+      rip = c;
+    }
+
     function sizeComb() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var w = comb.clientWidth, h = comb.clientHeight;
-      comb.width = Math.floor(w * dpr);
-      comb.height = Math.floor(h * dpr);
+      if (w === cw && h === ch) return;
+      cw = w; ch = h;
+      comb.width = Math.round(w * dpr);
+      comb.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = pat;
     }
 
     buildTile();
+    buildRipple();
     sizeComb();
-    window.addEventListener('resize', sizeComb);
+
+    var rTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rTimer);
+      rTimer = setTimeout(sizeComb, 120);
+    });
 
     var live = true, t = 0, last = 0;
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        live = en[0].isIntersecting;
-      }, { threshold: 0 }).observe(comb);
+      new IntersectionObserver(function (en) { live = en[0].isIntersecting; }, { threshold: 0 }).observe(comb);
     }
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && live) last = 0;
-    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && live) last = 0; });
 
     (function loop(now) {
       requestAnimationFrame(loop);
@@ -67,23 +94,15 @@
       var step = Math.min(now - last, 60);
       last = now;
       t += 0.004 * (step / 16.7);
-      var w = comb.clientWidth, h = comb.clientHeight;
+      var w = cw, h = ch;
       ctx.clearRect(0, 0, w, h);
-      var pat = ctx.createPattern(tile, 'repeat');
-      ctx.fillStyle = pat;
       ctx.fillRect(0, 0, w, h);
 
-      // slow honey ripples
       var rx = w * (0.5 + 0.34 * Math.cos(t));
       var ry = h * (0.46 + 0.3 * Math.sin(t * 0.8));
       var rad = Math.max(w, h) * (0.42 + 0.1 * Math.sin(t * 1.4));
-      var grad = ctx.createRadialGradient(rx, ry, 0, rx, ry, rad);
-      grad.addColorStop(0, 'rgba(255,198,61,.34)');
-      grad.addColorStop(0.45, 'rgba(231,154,16,.14)');
-      grad.addColorStop(1, 'rgba(231,154,16,0)');
-      ctx.fillStyle = grad;
       ctx.globalCompositeOperation = 'lighter';
-      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(rip, rx - rad, ry - rad, rad * 2, rad * 2);
       ctx.globalCompositeOperation = 'source-over';
     })(0);
   }
@@ -93,17 +112,18 @@
   if (sky && !reduce) {
     var BEE_SVG =
       '<svg viewBox="0 0 32 32" aria-hidden="true">' +
-      '<g class="bee-wing" fill="#f7ecd7" opacity=".75">' +
+      '<ellipse cx="16" cy="23" rx="8" ry="3.5" fill="#000" opacity=".28"/>' +
+      '<g class="bee-wing" fill="#f7ecd7" opacity=".8">' +
       '<ellipse cx="11" cy="9" rx="7" ry="4.5"/>' +
       '<ellipse cx="21" cy="9" rx="7" ry="4.5"/></g>' +
       '<ellipse cx="16" cy="20" rx="6.5" ry="8.5" fill="#e79a10"/>' +
       '<path d="M9.8 17h12.4M10 21h12M11 25h10" stroke="#17120a" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<circle cx="12" cy="14" r="1.4" fill="#17120a"/>' +
-      '<circle cx="20" cy="14" r="1.4" fill="#17120a"/>' +
+      '<circle cx="12.8" cy="14" r="1.4" fill="#17120a"/>' +
+      '<circle cx="19.2" cy="14" r="1.4" fill="#17120a"/>' +
       '</svg>';
 
     var bees = [];
-    var COUNT = 7;
+    var COUNT = window.innerWidth < 640 ? 3 : 5;
 
     function makeBee() {
       var el = document.createElement('div');
@@ -124,19 +144,18 @@
 
     for (var b = 0; b < COUNT; b++) bees.push(makeBee());
 
-    var fly = true;
+    var fly = true, raf = 0;
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { fly = en[0].isIntersecting; }, { threshold: 0 }).observe(sky);
+      new IntersectionObserver(function (en) {
+        fly = en[0].isIntersecting;
+        if (fly && !raf) raf = requestAnimationFrame(flight);
+      }, { threshold: 0 }).observe(sky);
     }
 
-    function flight(now) {
-      requestAnimationFrame(flight);
-      if (!fly || document.hidden) return;
-      var t = now / 1000;
+    function move(t) {
       var W = window.innerWidth, H = window.innerHeight;
       for (var i = 0; i < bees.length; i++) {
         var e = bees[i];
-        // wander, but stay inside a padded box
         e.a += e.turn + Math.sin(t * 0.7 + i) * 0.02;
         e.wob += 0.09;
         var nx = e.x + Math.cos(e.a) * e.sp * 2.6;
@@ -149,7 +168,16 @@
           (e.a * 180 / Math.PI + 90).toFixed(1) + 'deg) scale(' + (e.sp > 1.2 ? 1.15 : 0.85).toFixed(2) + ')';
       }
     }
-    requestAnimationFrame(flight);
+
+    function flight(now) {
+      if (!fly || document.hidden) { raf = 0; return; }
+      move(now / 1000);
+      raf = requestAnimationFrame(flight);
+    }
+    raf = requestAnimationFrame(flight);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && fly && !raf) raf = requestAnimationFrame(flight);
+    });
   }
 
   // follow the user if they change the setting mid-session
@@ -210,6 +238,7 @@
   /* ---------------- hive trace ---------------- */
   var traceEl = document.getElementById('trace');
   var noteEl = document.getElementById('demoNote');
+  var srEl = document.getElementById('srStatus');
   var release = document.getElementById('release');
 
   var SCRIPT = [
@@ -223,36 +252,48 @@
     ['WORKER', 'cell 3', 'drafting the first pass'],
     ['WORKER', 'cell 4', 'drafting the second pass'],
     ['WORKER', 'cell 5', 'mapping the gaps'],
-    ['SOLDIER', 'cell 3 held', 'claim unsupported — torn down'],
+    ['SOLDIER', 'cell 3 held', 'claim unsupported, torn down'],
     ['crit', 'cell 3 failed', 'sent back to assign'],
     ['QUEEN', 're-assigned', 'cell 3 rerouted with a scope limit'],
     ['WORKER', 'cell 3', 'second attempt, verified sources only'],
     ['SOLDIER', 'cells 1 to 6', 'checks passed'],
     ['QUEEN', 'hive exit', 'result sealed, lessons written to the comb'],
-    ['DONE', 'directive complete', 'three routes · verified · delivered']
+    ['DONE', 'directive complete', 'three routes, verified, delivered']
   ];
 
   var running = false;
 
-  function line(i) {
-    var d = document.createElement('div');
-    d.className = 'tl' + (SCRIPT[i][0] === 'crit' ? ' crit' : '');
-    var tag = SCRIPT[i][0] === 'crit' ? 'SOLDIER' : SCRIPT[i][0];
-    d.innerHTML = '<b>' + tag + '</b><span class="msg">' + SCRIPT[i][1] +
-      (SCRIPT[i][2] ? ' <span class="soft">— ' + SCRIPT[i][2] + '</span>' : '') + '</span>';
-    return d;
+  // the tag is never "crit" — it only marks the failure line red
+  function tagOf(d) { return d[0] === 'crit' ? 'SOLDIER' : d[0]; }
+
+  function lineNode(d) {
+    var node = document.createElement('div');
+    node.className = 'tl' + (d[0] === 'crit' ? ' crit' : '');
+    var b = document.createElement('b');
+    b.textContent = tagOf(d);
+    var msg = document.createElement('span');
+    msg.className = 'msg';
+    node.appendChild(b);
+    node.appendChild(msg);
+    return { node: node, msg: msg };
   }
 
   function idle() {
     traceEl.innerHTML = '';
-    var p = document.createElement('div');
-    p.className = 'tl caret';
-    p.innerHTML = '<b>HIVE</b><span class="msg">idle. awaiting directive.</span>';
-    traceEl.appendChild(p);
+    var n = document.createElement('div');
+    n.className = 'tl caret';
+    var b = document.createElement('b');
+    b.textContent = 'HIVE';
+    var m = document.createElement('span');
+    m.className = 'msg';
+    m.textContent = 'idle. awaiting directive.';
+    n.appendChild(b); n.appendChild(m);
+    traceEl.appendChild(n);
     if (noteEl) noteEl.textContent = 'Trace idle. Release the swarm to run it.';
+    if (srEl) srEl.textContent = '';
   }
 
-  function typeDelayed(el, text, ms, done) {
+  function typeText(el, text, ms, done) {
     if (reduce) { el.textContent = text; done(); return; }
     var n = 0;
     (function tick() {
@@ -268,7 +309,7 @@
       noteEl.textContent = 'Directive complete. 6 cells, 1 torn down and rebuilt.';
       return;
     }
-    noteEl.textContent = 'Swarm working — ' + i + ' of ' + SCRIPT.length + ' steps.';
+    noteEl.textContent = 'Swarm working, ' + i + ' of ' + SCRIPT.length + ' steps.';
   }
 
   function run() {
@@ -291,13 +332,19 @@
         }
         return;
       }
-      var node = line(i);
-      var msg = node.querySelector('.msg');
-      var full = msg.innerHTML;
-      msg.innerHTML = '';
-      traceEl.appendChild(node);
+      var d = SCRIPT[i];
+      var parts = lineNode(d);
+      var soft = d[2] ? document.createElement('span') : null;
+      traceEl.appendChild(parts.node);
       traceEl.scrollTop = traceEl.scrollHeight;
-      typeDelayed(msg, full, 12, function () {
+
+      typeText(parts.msg, d[1], 12, function () {
+        if (soft) {
+          soft.className = 'soft';
+          soft.textContent = ' ' + String.fromCharCode(8212) + ' ' + d[2];
+          parts.msg.appendChild(soft);
+        }
+        if (srEl) srEl.textContent = tagOf(d) + ' ' + d[1] + (d[2] ? ', ' + d[2] : '');
         traceEl.scrollTop = traceEl.scrollHeight;
         i++;
         progress(i);
@@ -331,11 +378,10 @@
 
   FIELDS.forEach(function (f) {
     if (!f.el) return;
-    var clear = function () {
+    f.el.addEventListener('input', function () {
       if (f.wrap.getAttribute('data-invalid') === 'true') check(f);
       if (status && status.getAttribute('data-kind') === 'error') status.textContent = '';
-    };
-    f.el.addEventListener('input', clear);
+    });
     f.el.addEventListener('blur', function () { if (f.el.value.trim()) check(f); });
   });
 

@@ -9,25 +9,48 @@
   <meta name="description" content="Swarm — autonomous AI agents that work like bees. Scouts survey, workers swarm, soldiers verify, and nothing half-built leaves the hive.">
   <link rel="canonical" href="https://whitneythebytewiz.github.io/deplorable/">
   <link rel="icon" type="image/svg+xml" href="swarm.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en">
   <meta property="og:title" content="Swarm — The Bee-Brained Agent Stack">
   <meta property="og:description" content="Autonomous AI agents that work like bees: scouts survey, workers swarm, soldiers verify, and the queen counts what is actually done.">
   <meta property="og:url" content="https://whitneythebytewiz.github.io/deplorable/">
-  <meta property="og:image" content="https://whitneythebytewiz.github.io/deplorable/swarm.svg">
+  <meta property="og:image" content="https://whitneythebytewiz.github.io/deplorable/og-card.png">
+  <meta property="og:image:secure_url" content="https://whitneythebytewiz.github.io/deplorable/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Swarm — the wordmark set in hexagonal wax cells against a honeycomb grid.">
   <meta property="og:site_name" content="Swarm">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Swarm — The Bee-Brained Agent Stack">
   <meta name="twitter:description" content="Agents that swarm a task and finish it.">
-  <meta name="twitter:image" content="https://whitneythebytewiz.github.io/deplorable/swarm.svg">
+  <meta name="twitter:image" content="https://whitneythebytewiz.github.io/deplorable/og-card.png">
+  <meta name="twitter:image:alt" content="Swarm — the wordmark set in hexagonal wax cells against a honeycomb grid.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Swarm","description":"Autonomous AI agents that work like bees — scouts, workers, soldiers, and one queen.","url":"https://whitneythebytewiz.github.io/deplorable/"}
-  </script>
-  <script>
-    window.__brandImg = function (img) { img.onerror = function () { img.onerror = null; img.src = 'swarm.svg'; }; };
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebSite", "name": "Swarm", "url": "https://whitneythebytewiz.github.io/deplorable/", "inLanguage": "en"},
+      {"@type": "SoftwareApplication",
+       "name": "Swarm",
+       "applicationCategory": "BusinessApplication",
+       "operatingSystem": "Web",
+       "description": "Autonomous AI agents that work like bees — scouts, workers, soldiers and one queen, with a verification loop that does not exit until the work is done.",
+       "url": "https://whitneythebytewiz.github.io/deplorable/",
+       "logo": "https://whitneythebytewiz.github.io/deplorable/swarm.svg"},
+      {"@type": "Organization",
+       "name": "Swarm",
+       "url": "https://whitneythebytewiz.github.io/deplorable/",
+       "logo": "https://whitneythebytewiz.github.io/deplorable/swarm.svg"}
+    ]
+  }
   </script>
 </head>
 <body>
@@ -59,6 +82,7 @@
         <li><a href="#behavior">Behavior</a></li>
         <li><a href="#work">Watch it work</a></li>
         <li><a href="#contact">Directive</a></li>
+        <li><a class="btn btn-solid sheet-cta" href="#work">Release the swarm</a></li>
       </ul>
     </nav>
   </header>
@@ -221,6 +245,7 @@
             <div class="console-body" id="trace" tabindex="0" role="log" aria-live="polite" aria-label="Hive trace"></div>
           </div>
           <p class="demo-note" id="demoNote">Trace idle. Release the swarm to run it.</p>
+          <div class="sr-only" role="status" aria-live="polite" id="srStatus"></div>
         </div>
       </div>
     </section>

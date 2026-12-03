@@ -1,0 +1,14 @@
+{
+  "name": "Swarm — The Bee-Brained Agent Stack",
+  "short_name": "Swarm",
+  "description": "Autonomous AI agents that work like bees. Scouts survey, workers swarm, soldiers verify, and nothing half-built leaves the hive.",
+  "start_url": "./?utm_source=homescreen",
+  "display": "standalone",
+  "background_color": "#17120a",
+  "theme_color": "#17120a",
+  "icons": [
+    { "src": "swarm.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
