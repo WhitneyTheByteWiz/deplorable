@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#17120a">
   <title>Send a directive — Swarm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="description" content="Tell Swarm the job. We will send back a plan for how the swarm would take it apart, caste by caste.">
   <link rel="canonical" href="https://whitneythebytewiz.github.io/deplorable/contact.html">
   <link rel="icon" type="image/svg+xml" href="swarm.svg">
@@ -78,18 +78,18 @@
               <div class="field" id="wrap-name">
                 <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
                 <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="err-name">
-                <span class="err" id="err-name"></span>
+                <span class="err" id="err-name" role="alert"></span>
               </div>
               <div class="field" id="wrap-email">
                 <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
                 <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="err-email">
-                <span class="err" id="err-email"></span>
+                <span class="err" id="err-email" role="alert"></span>
               </div>
             </div>
             <div class="field" id="wrap-msg">
               <label for="f-msg">The directive <span class="req" aria-hidden="true">*</span></label>
               <textarea id="f-msg" name="message" rows="5" required aria-required="true" aria-describedby="err-msg" placeholder="What should the swarm finish?"></textarea>
-              <span class="err" id="err-msg"></span>
+              <span class="err" id="err-msg" role="alert"></span>
             </div>
             <button class="btn btn-solid" type="submit" id="submit">Send to the hive</button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
